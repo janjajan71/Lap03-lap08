@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.android.application)
 }
 
@@ -32,6 +33,14 @@ android {
 }
 
 dependencies {
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    implementation(libs.gson)
+    implementation(libs.room.common.jvm)
+    annotationProcessor(libs.room.compiler)
+
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
 
     implementation(libs.appcompat)
     implementation(libs.material)

@@ -7,6 +7,8 @@ public class TextNote extends Note {
         System.out.println("Created Date: " + getcreatedDate());
 
     }
+//attribute
+    private String textContent;
 
 
 
