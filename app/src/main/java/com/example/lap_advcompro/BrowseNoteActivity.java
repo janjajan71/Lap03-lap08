@@ -1,5 +1,6 @@
 package com.example.lap_advcompro;
 
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -14,6 +15,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
+
 public class BrowseNoteActivity extends AppCompatActivity {
 
 
@@ -22,6 +34,8 @@ public class BrowseNoteActivity extends AppCompatActivity {
     private Button Search;
     private ProgressBar progressBarSearch;
     private TextView textResult;
+
+    TextView showNote, showNoteFromeAPI;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,6 +46,58 @@ public class BrowseNoteActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //Lap-08
+        showNote = findViewById(R.id.textViewDatabase);
+        showNoteFromeAPI = findViewById(R.id.textViewApi);
+        Executors.newSingleThreadExecutor().execute(() -> {
+            List<NoteEntity> entities = AppDatabase.getInstance(this).noteDao().getAll();
+            List<Note> note = new ArrayList<>();
+            for (NoteEntity e : entities){
+                note.add(NoteMapper.fromEntity(e));
+            }
+
+            //display
+            runOnUiThread(() ->{
+                StringBuilder sb = new StringBuilder();
+                for (Note n : note){
+                    sb.append(n.getsummary()).append("\n");
+                }
+                showNote.setText(sb.toString());
+            });
+                });
+        //load from API
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl("https://jsonplaceholder.typicode.com/")
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+
+        ApiService apiService = retrofit.create(ApiService.class);
+        Call<List<TextNote>> call = apiService.getTexNote();
+
+        call.enqueue(new Callback<List<TextNote>>() {
+            @Override
+            public void onResponse(Call<List<TextNote>> call, Response<List<TextNote>> response) {
+                if (!response.isSuccessful()) {
+                    showNoteFromeAPI.setText("Error Code: " + response.code());
+                    return;
+                }
+
+                List<TextNote> notes = response.body();
+                StringBuilder builder = new StringBuilder();
+                for (TextNote n : notes) {
+                    builder.append("Title: ").append(n.getTitle()).append("\n")
+                            .append("Body: ").append(n.getContent()).append("\n\n");
+                }
+                showNoteFromeAPI.setText(builder.toString());
+            }
+
+            @Override
+            public void onFailure(Call<List<TextNote>> call, Throwable t) {
+                showNoteFromeAPI.setText("Failed: " + t.getMessage());
+            }
+        });
+
+
         //ปุ่มกลับ
         buttonback = findViewById(R.id.buttonBack);
         buttonback.setOnClickListener(new View.OnClickListener() {

@@ -1,6 +1,7 @@
 package com.example.lap_advcompro;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 class ChecklistNote extends Note {
@@ -8,6 +9,11 @@ class ChecklistNote extends Note {
     private String task1;
     private String task2;
     private String task3;
+
+    public ChecklistNote(String title, Date createdDate, List<String> items) {
+
+    }
+
     //setter
     public void setTask1(String task1) {
         this.task1 = task1;

@@ -1,5 +1,6 @@
 package com.example.lap_advcompro;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -16,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class AddNoteActivity extends AppCompatActivity {
 public Button backtopage1;
 public Button button2;
+TextView display;
 
 
     @Override
@@ -37,6 +39,14 @@ public Button button2;
                 startActivity(intent);
             }
         });
+//        //Lap-07
+//        NoteEntity entity = NoteMapper.fromEntity(Note);
+//        Context context = getApplicationContext();
+//
+//        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+//            AppDatabase db = AppDatabase.getInstance(context);
+//            ((AppDatabase.appDatabase) db).noteDao().insert(entity);
+//        });
         }
 
 
@@ -60,4 +70,24 @@ public Button button2;
         txtTitle.setText("ชื่อเรื่อง: " + title);
         txtContent.setText("เนื้อหา: " + content);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

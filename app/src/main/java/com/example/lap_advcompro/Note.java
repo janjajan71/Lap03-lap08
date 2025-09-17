@@ -56,4 +56,10 @@ public  abstract class Note {
     public abstract void displayNote();
 
 
+    public boolean getsummary() {
+            return false;
+    }
+
+    public Object getItems() {
+    }
 }

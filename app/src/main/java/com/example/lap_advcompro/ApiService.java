@@ -1,0 +1,11 @@
+package com.example.lap_advcompro;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.GET;
+
+public interface ApiService {
+    @GET("pasts")
+    Call<List<TextNote>> getTexNote();
+}
