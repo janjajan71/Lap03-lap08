@@ -13,6 +13,14 @@ public class AppDatabase {
             return null;
     }
 
+    public static AppDatabase getInstance(Context context) {
+            return null;
+    }
+
+    public NoteDao noteDao() {
+            return null;
+    }
+
     @Database(entities = {NoteEntity.class}, version = 1)
     @TypeConverters({Converters.class})
     public abstract static class appDatabase extends RoomDatabase {

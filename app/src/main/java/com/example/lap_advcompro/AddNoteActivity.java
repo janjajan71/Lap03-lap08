@@ -18,6 +18,7 @@ public class AddNoteActivity extends AppCompatActivity {
 public Button backtopage1;
 public Button button2;
 TextView display;
+    private NoteEntity Note;
 
 
     @Override
@@ -39,14 +40,14 @@ TextView display;
                 startActivity(intent);
             }
         });
-//        //Lap-07
-//        NoteEntity entity = NoteMapper.fromEntity(Note);
-//        Context context = getApplicationContext();
-//
-//        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
-//            AppDatabase db = AppDatabase.getInstance(context);
-//            ((AppDatabase.appDatabase) db).noteDao().insert(entity);
-//        });
+        //Lap-07
+        Note entity = NoteMapper.fromEntity(Note);
+        Context context = getApplicationContext();
+
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            AppDatabase db = AppDatabase.getInstance(context);
+            ((AppDatabase) db).noteDao().insert(entity);
+        });
         }
 
 

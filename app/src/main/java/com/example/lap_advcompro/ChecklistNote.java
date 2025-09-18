@@ -14,6 +14,10 @@ class ChecklistNote extends Note {
 
     }
 
+    public ChecklistNote() {
+
+    }
+
     //setter
     public void setTask1(String task1) {
         this.task1 = task1;

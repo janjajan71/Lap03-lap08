@@ -7,6 +7,10 @@ public class TextNote extends Note {
 
     }
 
+    public TextNote() {
+
+    }
+
     public void displayNote() {
         System.out.println("Title: " + getTitle());
         System.out.println("Content: " + getContent());

@@ -34,6 +34,10 @@ public class NoteEntity {
         this.createdDate = createdDate;
     }
 
+    public NoteEntity(String title, String checklist, String jsonItems, String content, String createdDate) {
+
+    }
+
     // Getter และ Setter
     public int getId() {
         return id;

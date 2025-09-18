@@ -6,13 +6,11 @@ import androidx.room.Insert;
 
 import java.util.List;
 
-import retrofit2.http.Query;
-
 @Dao
 public interface NoteDao {
 
     @Insert
-    void insert(NoteEntity note);
+    void insert(Note note);
 
 //   @Query("SELECT * FROM notes ORDER BY createdDate DESC")
     List<NoteEntity> getAll();

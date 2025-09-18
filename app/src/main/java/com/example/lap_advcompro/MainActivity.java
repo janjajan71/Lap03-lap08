@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
             public void main(String[] args) {
 
                 // ======= TextNote Example =======
-                TextNote tNote = new TextNote() // สร้าง object TextNote
+                TextNote tNote = new TextNote();// สร้าง object TextNote
                 tNote.setTitle("Meeting");        // กำหนด title
                 tNote.setContent("Discuss project"); // กำหนด content
                 tNote.displayNote();              // เรียก method override ของ TextNote

@@ -53,7 +53,7 @@ public class BrowseNoteActivity extends AppCompatActivity {
             List<NoteEntity> entities = AppDatabase.getInstance(this).noteDao().getAll();
             List<Note> note = new ArrayList<>();
             for (NoteEntity e : entities){
-                note.add(NoteMapper.fromEntity(e));
+                note.add(NoteMapper.FromEntity(e));
             }
 
             //display
